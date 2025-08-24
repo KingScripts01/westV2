@@ -1,0 +1,92 @@
+-- GUI Principal
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "KingModGUI"
+gui.ResetOnSpawn = false
+
+-- Bolinha Toggle
+local toggleButton = Instance.new("TextButton", gui)
+toggleButton.Name = "ToggleButton"
+toggleButton.Size = UDim2.new(0, 50, 0, 50)
+toggleButton.Position = UDim2.new(1, -60, 1, -60)
+toggleButton.BackgroundColor3 = Color3.fromRGB(0, 200, 255)
+toggleButton.Text = ""
+toggleButton.BorderSizePixel = 0
+toggleButton.AutoButtonColor = true
+toggleButton.TextTransparency = 1
+toggleButton.ZIndex = 2
+toggleButton.AnchorPoint = Vector2.new(0.5, 0.5)
+toggleButton.BackgroundTransparency = 0.2
+toggleButton.ClipsDescendants = true
+toggleButton.TextScaled = true
+toggleButton.Font = Enum.Font.SourceSansBold
+
+-- Arredondar bolinha
+local round = Instance.new("UICorner", toggleButton)
+round.CornerRadius = UDim.new(1, 0)
+
+-- Painel principal
+local mainFrame = Instance.new("Frame", gui)
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 300, 0, 350)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -175)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.Visible = false
+mainFrame.BorderSizePixel = 0
+mainFrame.ZIndex = 1
+
+local corner = Instance.new("UICorner", mainFrame)
+corner.CornerRadius = UDim.new(0, 12)
+
+-- Título
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "KINGMOD PANEL"
+title.TextColor3 = Color3.fromRGB(0, 200, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextScaled = true
+
+-- Função para criar botões
+local function createButton(name, text, yPos, command)
+    local btn = Instance.new("TextButton", mainFrame)
+    btn.Name = name
+    btn.Size = UDim2.new(0.9, 0, 0, 35)
+    btn.Position = UDim2.new(0.05, 0, 0, yPos)
+    btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextScaled = true
+    btn.Text = text
+    btn.BorderSizePixel = 0
+
+    local btnCorner = Instance.new("UICorner", btn)
+    btnCorner.CornerRadius = UDim.new(0, 8)
+
+    btn.MouseButton1Click:Connect(function()
+        local chatEvent = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("SayMessageRequest")
+        chatEvent:FireServer(command, "All")
+    end)
+end
+
+-- Criar botões
+local buttons = {
+    {name = "ESPButton", text = "ESP Jogadores", y = 50, cmd = ".esp"},
+    {name = "GunButton", text = "Gun Mod", y = 95, cmd = ".gun mod"},
+    {name = "SearchButton", text = "Itens Valiosos", y = 140, cmd = ".search"},
+    {name = "MansionButton", text = "Status Mansão", y = 185, cmd = ".mansion"},
+    {name = "AimbotButton", text = "Aimbot", y = 230, cmd = ".aimbot"},
+    {name = "NamesButton", text = "Nomes + Vida", y = 275, cmd = ".names"},
+}
+
+for _, b in ipairs(buttons) do
+    createButton(b.name, b.text, b.y, b.cmd)
+end
+
+-- Alternar visibilidade do painel
+local guiVisible = false
+toggleButton.MouseButton1Click:Connect(function()
+    guiVisible = not guiVisible
+    mainFrame.Visible = guiVisible
+end)
